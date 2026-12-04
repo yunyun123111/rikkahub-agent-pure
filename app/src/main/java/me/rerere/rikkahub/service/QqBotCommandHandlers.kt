@@ -235,9 +235,8 @@ internal suspend fun QqBotService.handleQqRateLimitCommand(m: QqIncomingMessage,
 internal suspend fun QqBotService.handleQqDoctorCommand(m: QqIncomingMessage) {
     sendPlainReply(m.chatKey, "🩺 正在运行诊断…", m.messageId)
     val checks = doctorChecks.runAll()
-    val report = DoctorReport.formatMarkdown(checks)
-    val plain = BotMarkdownCleaner.toPlainText(report)
-    sendPlainReply(m.chatKey, plain, replyToMessageId = null)
+    val report = DoctorReport.format(applicationContext, checks)
+    sendPlainReply(m.chatKey, report, replyToMessageId = null)
 }
 
 internal suspend fun QqBotService.handleQqStreamCommand(m: QqIncomingMessage, arg: String) {

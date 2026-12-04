@@ -57,6 +57,16 @@ import me.rerere.rikkahub.data.ai.tools.local.notificationTool
 import me.rerere.rikkahub.data.ai.tools.local.getMediaStatusTool
 import me.rerere.rikkahub.data.ai.tools.local.pauseMediaTool
 import me.rerere.rikkahub.data.ai.tools.local.playMediaTool
+import me.rerere.rikkahub.data.ai.tools.local.qqAddWhitelistTool
+import me.rerere.rikkahub.data.ai.tools.local.qqDisableTool
+import me.rerere.rikkahub.data.ai.tools.local.qqEnableTool
+import me.rerere.rikkahub.data.ai.tools.local.qqRemoveWhitelistTool
+import me.rerere.rikkahub.data.ai.tools.local.qqSendDocumentTool
+import me.rerere.rikkahub.data.ai.tools.local.qqSendMessageTool
+import me.rerere.rikkahub.data.ai.tools.local.qqSendPhotoTool
+import me.rerere.rikkahub.data.ai.tools.local.qqSetAssistantTool
+import me.rerere.rikkahub.data.ai.tools.local.qqSetDefaultChatTool
+import me.rerere.rikkahub.data.ai.tools.local.qqStatusTool
 import me.rerere.rikkahub.data.ai.tools.local.resumeMediaTool
 import me.rerere.rikkahub.data.ai.tools.local.seekMediaTool
 import me.rerere.rikkahub.data.ai.tools.local.readSensorTool
