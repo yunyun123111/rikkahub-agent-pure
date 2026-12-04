@@ -87,6 +87,9 @@ val dataSourceModule = module {
     single { get<AgentDefinitionDatabase>().agentDefinitionDao() }
     single { AgentDefinitionRepository(dao = get(), appScope = get()) }
 
+    single { me.rerere.rikkahub.data.qq.QqBotDatabaseFactory.create(context = get()) }
+    single { get<me.rerere.rikkahub.data.qq.QqBotDatabase>().qqChatDao() }
+
     single {
         AssistantTemplateLoader(settingsStore = get())
     }

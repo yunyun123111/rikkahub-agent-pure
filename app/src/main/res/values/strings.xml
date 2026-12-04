@@ -3181,4 +3181,57 @@ HARDLINE protections still apply: rm -rf /, mkfs, shutdown / reboot, dd to block
   <string name="floating_ball_capsule_status_done">Done · %1$s</string>
   <string name="floating_ball_capsule_hide">Hide to edge</string>
   <string name="chat_interject_unavailable">Generation already finished — send it as a normal message</string>
+
+  <!-- QQ Bot -->
+  <string name="assistant_page_local_tools_qq_title">QQ bot</string>
+  <string name="assistant_page_local_tools_qq_desc">Run the assistant as a QQ bot via OneBot v11 (NapCat / Lagrange) or Official QQ Bot API.</string>
+  <string name="tool_name_qq_bot">QQ bot</string>
+  <string name="setting_page_qq">QQ bot</string>
+  <string name="setting_page_qq_desc">Connect to QQ via OneBot v11 WebSocket or Official QQ Bot Open Platform.</string>
+  <string name="setting_page_qq_start">Start</string>
+  <string name="setting_page_qq_stop">Stop</string>
+  <string name="setting_page_qq_invalid_config_toast">Please configure the QQ endpoint or credentials first.</string>
+  <string name="setting_page_qq_protocol_mode">Connection protocol</string>
+  <string name="setting_page_qq_protocol_mode_desc">Stop the bot before switching protocol or editing connection endpoints.</string>
+  <string name="setting_page_qq_mode_forward_ws">OneBot Forward WS</string>
+  <string name="setting_page_qq_mode_reverse_ws">OneBot Reverse WS</string>
+  <string name="setting_page_qq_mode_official">Official QQ Bot</string>
+  <string name="setting_page_qq_ob_ws_url">WebSocket URL</string>
+  <string name="setting_page_qq_ob_ws_url_desc">OneBot v11 server URL (e.g. ws://127.0.0.1:3001).</string>
+  <string name="setting_page_qq_ob_token">Access Token</string>
+  <string name="setting_page_qq_ob_token_desc">Optional OneBot v11 Bearer / access_token.</string>
+  <string name="setting_page_qq_ob_rev_port">Listen port</string>
+  <string name="setting_page_qq_ob_rev_port_desc">Local port for Reverse WebSocket (1024–65535).</string>
+  <string name="setting_page_qq_ob_rev_path">Listen path</string>
+  <string name="setting_page_qq_ob_rev_path_desc">WebSocket path NapCat/Lagrange connects to (e.g. /onebot/v11/ws).</string>
+  <string name="setting_page_qq_ob_group_at">Require @mention in groups</string>
+  <string name="setting_page_qq_ob_group_at_desc">In OneBot group chats, ignore normal messages unless @bot is mentioned.</string>
+  <string name="setting_page_qq_official_appid">AppID</string>
+  <string name="setting_page_qq_official_secret">AppSecret</string>
+  <string name="setting_page_qq_official_sandbox">Sandbox environment</string>
+  <string name="setting_page_qq_official_sandbox_desc">Use sandbox.api.sgroup.qq.com for bot testing.</string>
+  <string name="setting_page_qq_official_intents">Gateway intents</string>
+  <string name="setting_page_qq_intent_group_c2c">Group + C2C</string>
+  <string name="setting_page_qq_intent_all">Group + Guild</string>
+  <string name="setting_page_qq_intent_guild">Guild only</string>
+  <string name="setting_page_qq_verify_official">Verify Official credentials</string>
+  <string name="setting_page_qq_verify_ok">Verified: %1$s</string>
+  <string name="setting_page_qq_verify_failed">Verification failed: %1$s</string>
+  <string name="setting_page_qq_whitelist">Allowed IDs / chatKeys</string>
+  <string name="setting_page_qq_whitelist_desc">Comma-separated QQ numbers, openids, group:&lt;id&gt;, or chatKeys. Empty = nobody.</string>
+  <string name="setting_page_qq_allow_all">Allow everyone (skip whitelist)</string>
+  <string name="setting_page_qq_allow_all_desc">Dangerous: any user or group reaching the bot can trigger the assistant.</string>
+  <string name="setting_page_qq_default_chat">Default chatKey</string>
+  <string name="setting_page_qq_default_chat_desc">Used by qq_send_message when chat_key is omitted (e.g. ob:p:123456).</string>
+  <string name="setting_page_qq_stream_screenshots">Auto-stream screenshots</string>
+  <string name="setting_page_qq_stream_screenshots_desc">Push browser and UI automation screenshots into the QQ chat.</string>
+  <string name="setting_page_qq_rejected_banner">Last rejected sender: %1$s (%2$s)</string>
+  <string name="setting_page_qq_add_rejected">Add to whitelist</string>
+  <string name="setting_page_qq_status_title">Status</string>
+  <string name="doctor_check_qq_bot">QQ bot</string>
+  <string name="doctor_check_qq_fgs">QQ bot foreground service</string>
+  <string name="doctor_detail_qq_disabled">Disabled</string>
+  <string name="doctor_detail_qq_running">Running (%1$s)</string>
+  <string name="doctor_detail_qq_stopped">Enabled in settings, but service is not running</string>
+  <string name="doctor_fix_open_qq">Open QQ bot settings</string>
 </resources>

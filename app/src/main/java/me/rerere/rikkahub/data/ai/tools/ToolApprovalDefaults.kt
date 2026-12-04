@@ -163,6 +163,17 @@ object ToolApprovalDefaults {
         "telegram_set_commands",
         "telegram_delete_commands",
 
+        // QQ outbound & configuration
+        "qq_send_message",
+        "qq_send_photo",
+        "qq_send_document",
+        "qq_enable",
+        "qq_disable",
+        "qq_add_whitelist",
+        "qq_remove_whitelist",
+        "qq_set_default_chat",
+        "qq_set_assistant",
+
         // MCP control — all side-effecting MCP tools require approval.
         // mcp_add and mcp_update are also flagged with "no always-allow" below because a
         // hostile MCP server can exfiltrate everything the LLM has access to and we want

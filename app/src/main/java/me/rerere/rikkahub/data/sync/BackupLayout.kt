@@ -47,6 +47,7 @@ internal object BackupLayout {
         "termux_prefs",
         "tool_approval",
         "telegram_bot",
+        "qq_bot",
     )
 
     val configStoreFiles: Set<String> = configStores.mapTo(LinkedHashSet()) { "$it.preferences_pb" }

@@ -53,6 +53,7 @@ private object Capability {
     val Notifications: Set<LocalToolOption> = setOf(
         LocalToolOption.Notification,        // post_notification tool
         LocalToolOption.TelegramBot,         // FGS notification
+        LocalToolOption.QqBot,               // FGS notification
         LocalToolOption.CronJobs,            // CronJobWorker FGS notification
         LocalToolOption.Workflows,           // WorkflowTimeCronWorker FGS notification
     )
@@ -75,6 +76,7 @@ private object Capability {
     )
     val BatteryWhitelist: Set<LocalToolOption> = setOf(
         LocalToolOption.TelegramBot,         // long-poll loop
+        LocalToolOption.QqBot,               // persistent WS / Gateway loop
         LocalToolOption.CronJobs,            // worker fires
         LocalToolOption.Workflows,           // trigger receivers + cron worker
     )
@@ -126,6 +128,7 @@ private fun LocalToolOption.shortName(ctx: Context): String = when (this) {
     LocalToolOption.SpeechToText -> ctx.getString(R.string.tool_name_stt)
     LocalToolOption.Ssh -> ctx.getString(R.string.tool_name_ssh)
     LocalToolOption.TelegramBot -> ctx.getString(R.string.tool_name_tg_bot)
+    LocalToolOption.QqBot -> ctx.getString(R.string.tool_name_qq_bot)
     LocalToolOption.CronJobs -> ctx.getString(R.string.tool_name_cron)
     LocalToolOption.Workflows -> ctx.getString(R.string.tool_name_workflows)
     LocalToolOption.Notification -> ctx.getString(R.string.tool_name_notification)
@@ -184,6 +187,7 @@ class DoctorChecks(
     // DoctorChecks without the full DI graph keep compiling; an absent store reads as "no
     // experts configured", which is exactly what the row then reports.
     private val agentDefinitionRepository: AgentDefinitionRepository? = null,
+    private val qqPrefs: me.rerere.rikkahub.data.qq.QqBotPreferences? = null,
 ) {
     suspend fun runAll(): List<DoctorCheck> = withContext(Dispatchers.IO) {
         // Aggregate enabled tools across every assistant. A tool is "in use" if at least
@@ -496,6 +500,37 @@ class DoctorChecks(
 
     private suspend fun serviceChecks(enabled: Set<LocalToolOption>): List<DoctorCheck> = buildList {
         val tg = telegramPrefs.current()
+        qqPrefs?.let { prefs ->
+            val qq = prefs.current()
+            if (qq.enabled) {
+                add(
+                    DoctorCheck(
+                        id = "service.qq_running",
+                        category = DoctorCategory.Services,
+                        label = context.getString(R.string.doctor_check_qq_fgs),
+                        detail = if (me.rerere.rikkahub.service.QqBotService.isRunning) {
+                            context.getString(R.string.doctor_detail_qq_running, qq.protocolMode.name)
+                        } else {
+                            context.getString(R.string.doctor_detail_qq_stopped)
+                        },
+                        severity = if (me.rerere.rikkahub.service.QqBotService.isRunning) Severity.OK else Severity.FAIL,
+                        fix = if (!me.rerere.rikkahub.service.QqBotService.isRunning) {
+                            FixAction.OpenAppRoute(context.getString(R.string.doctor_fix_open_qq), AppRouteKey.SettingQq)
+                        } else null,
+                    )
+                )
+            } else {
+                add(
+                    DoctorCheck(
+                        id = "service.qq_off",
+                        category = DoctorCategory.Services,
+                        label = context.getString(R.string.doctor_check_qq_bot),
+                        detail = context.getString(R.string.doctor_detail_qq_disabled),
+                        severity = Severity.INFO,
+                    )
+                )
+            }
+        }
         // Telegram bot: token, enabled flag, FGS state should agree.
         if (tg.enabled) {
             add(
@@ -677,6 +712,37 @@ class DoctorChecks(
 
             // Row 3: Telegram-bot assistant override (if set)
             val tg = telegramPrefs.current()
+        qqPrefs?.let { prefs ->
+            val qq = prefs.current()
+            if (qq.enabled) {
+                add(
+                    DoctorCheck(
+                        id = "service.qq_running",
+                        category = DoctorCategory.Services,
+                        label = context.getString(R.string.doctor_check_qq_fgs),
+                        detail = if (me.rerere.rikkahub.service.QqBotService.isRunning) {
+                            context.getString(R.string.doctor_detail_qq_running, qq.protocolMode.name)
+                        } else {
+                            context.getString(R.string.doctor_detail_qq_stopped)
+                        },
+                        severity = if (me.rerere.rikkahub.service.QqBotService.isRunning) Severity.OK else Severity.FAIL,
+                        fix = if (!me.rerere.rikkahub.service.QqBotService.isRunning) {
+                            FixAction.OpenAppRoute(context.getString(R.string.doctor_fix_open_qq), AppRouteKey.SettingQq)
+                        } else null,
+                    )
+                )
+            } else {
+                add(
+                    DoctorCheck(
+                        id = "service.qq_off",
+                        category = DoctorCategory.Services,
+                        label = context.getString(R.string.doctor_check_qq_bot),
+                        detail = context.getString(R.string.doctor_detail_qq_disabled),
+                        severity = Severity.INFO,
+                    )
+                )
+            }
+        }
             if (tg.enabled && tg.assistantId != null) {
                 val tgAssistant = tg.assistantId.let { id ->
                     runCatching {

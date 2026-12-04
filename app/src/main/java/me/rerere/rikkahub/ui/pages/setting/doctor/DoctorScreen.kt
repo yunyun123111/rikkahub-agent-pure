@@ -266,6 +266,7 @@ private fun severityColor(severity: Severity): Color = when (severity) {
 
 private fun routeFor(key: AppRouteKey): Screen = when (key) {
     AppRouteKey.SettingTelegram -> Screen.SettingTelegram
+    AppRouteKey.SettingQq -> Screen.SettingQq
     AppRouteKey.SettingScheduledJobs -> Screen.SettingScheduledJobs
     AppRouteKey.SettingWorkflows -> Screen.SettingWorkflows
     AppRouteKey.SettingPermissions -> Screen.SettingPermissions

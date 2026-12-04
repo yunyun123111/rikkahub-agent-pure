@@ -126,6 +126,7 @@ enum class AgentRunKind(val wire: String) {
     Workflow("workflow"),
     SubAgent("subagent"),
     Telegram("telegram"),
+    QQ("qq"),
     ExternalAutomation("external_automation"),
 
     /**

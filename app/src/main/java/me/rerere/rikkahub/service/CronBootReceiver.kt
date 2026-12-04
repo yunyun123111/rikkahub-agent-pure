@@ -32,6 +32,7 @@ class CronBootReceiver : BroadcastReceiver(), KoinComponent {
     private val repo: ScheduledJobRepository by inject()
     private val runRepo: ScheduledJobRunRepository by inject()
     private val telegramPrefs: me.rerere.rikkahub.data.telegram.TelegramBotPreferences by inject()
+    private val qqPrefs: me.rerere.rikkahub.data.qq.QqBotPreferences by inject()
     private val settingsStore: SettingsStore by inject()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -53,6 +54,11 @@ class CronBootReceiver : BroadcastReceiver(), KoinComponent {
                 if (cfg != null && cfg.isUsable) {
                     me.rerere.rikkahub.service.TelegramBotService.start(context)
                     me.rerere.rikkahub.service.TelegramBotHealthWorker.schedule(context)
+                }
+                val qqCfg = try { qqPrefs.current() } catch (_: Throwable) { null }
+                if (qqCfg != null && qqCfg.isUsable) {
+                    me.rerere.rikkahub.service.QqBotService.start(context)
+                    me.rerere.rikkahub.service.QqBotHealthWorker.schedule(context)
                 }
 
                 // Phase 12 — fire any boot-completed workflows. The dispatcher reads the

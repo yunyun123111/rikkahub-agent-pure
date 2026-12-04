@@ -135,9 +135,10 @@ class RikkaHubApp : Application() {
         // builds ChatService on the IO thread.
         eagerlyInitChatService()
 
-        // Start Telegram bot if previously enabled — service is START_NOT_STICKY so OS won't
-        // auto-revive it after a process kill; we need to bring it back ourselves.
+        // Start Telegram & QQ bots if previously enabled — services are START_NOT_STICKY so OS
+        // won't auto-revive them after a process kill; we bring them back ourselves.
         startTelegramBotIfEnabled()
+        startQqBotIfEnabled()
 
         // Initialise the agent's `~` workspace at /data/data/<pkg>/files/workspace/.
         // Tools resolve `~` and `~/foo` paths to this dir, giving the LLM a stable
@@ -431,6 +432,23 @@ class RikkaHubApp : Application() {
                 }
             }.onFailure {
                 Log.e(TAG, "startTelegramBotIfEnabled failed", it)
+            }
+        }
+    }
+
+    private fun startQqBotIfEnabled() {
+        get<AppScope>().launch(Dispatchers.IO) {
+            runCatching {
+                val cfg = get<me.rerere.rikkahub.data.qq.QqBotPreferences>().current()
+                if (cfg.isUsable) {
+                    Log.i(TAG, "startQqBotIfEnabled: re-starting QQ bot service")
+                    me.rerere.rikkahub.service.QqBotService.start(this@RikkaHubApp)
+                    me.rerere.rikkahub.service.QqBotHealthWorker.schedule(this@RikkaHubApp)
+                } else {
+                    me.rerere.rikkahub.service.QqBotHealthWorker.cancel(this@RikkaHubApp)
+                }
+            }.onFailure {
+                Log.e(TAG, "startQqBotIfEnabled failed", it)
             }
         }
     }

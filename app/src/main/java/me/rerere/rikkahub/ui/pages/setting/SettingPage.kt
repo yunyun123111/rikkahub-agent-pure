@@ -307,6 +307,7 @@ private fun hubItemIcon(id: SettingsHubItemId): ImageVector = when (id) {
     SettingsHubItemId.SSH -> HugeIcons.Link01
     SettingsHubItemId.WEB -> HugeIcons.ServerStack01
     SettingsHubItemId.TELEGRAM -> HugeIcons.Telegram
+    SettingsHubItemId.QQ -> TencentQQIcon
     SettingsHubItemId.BROWSER -> HugeIcons.Earth
     SettingsHubItemId.BACKUP -> HugeIcons.Database02
     SettingsHubItemId.FILES -> HugeIcons.ImageUpload

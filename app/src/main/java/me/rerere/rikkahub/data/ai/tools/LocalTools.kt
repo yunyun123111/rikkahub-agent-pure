@@ -196,6 +196,7 @@ sealed class LocalToolOption {
     @Serializable @SerialName("ssh")             data object Ssh            : LocalToolOption()
     @Serializable @SerialName("shizuku")         data object Shizuku        : LocalToolOption()
     @Serializable @SerialName("telegram_bot")    data object TelegramBot    : LocalToolOption()
+    @Serializable @SerialName("qq_bot")          data object QqBot          : LocalToolOption()
     @Serializable @SerialName("screen_automation") data object ScreenAutomation : LocalToolOption()
     @Serializable @SerialName("app_launcher")      data object AppLauncher       : LocalToolOption()
     @Serializable @SerialName("termux")            data object Termux            : LocalToolOption()
@@ -373,6 +374,8 @@ class LocalTools(
     private val agentSecretsStore: AgentSecretsStore,
     private val telegramBotPreferences: me.rerere.rikkahub.data.telegram.TelegramBotPreferences,
     private val telegramBotClient: me.rerere.rikkahub.data.telegram.TelegramBotClient,
+    private val qqBotPreferences: me.rerere.rikkahub.data.qq.QqBotPreferences,
+    private val qqBotGateway: me.rerere.rikkahub.data.qq.QqBotGateway,
     private val notificationListenerPreferences: me.rerere.rikkahub.data.notifications.NotificationListenerPreferences,
     private val mcpManager: me.rerere.rikkahub.data.ai.mcp.McpManager,
     private val externalAutomationConfig: me.rerere.rikkahub.automation.ExternalAutomationConfig,
@@ -913,6 +916,18 @@ class LocalTools(
             tools.add(telegramSetCommandsTool(telegramBotPreferences, telegramBotClient))
             tools.add(telegramGetCommandsTool(telegramBotClient))
             tools.add(telegramDeleteCommandsTool(telegramBotPreferences, telegramBotClient))
+        }
+        if (options.contains(LocalToolOption.QqBot)) {
+            tools.add(qqStatusTool(qqBotPreferences, qqBotGateway))
+            tools.add(qqEnableTool(context, qqBotPreferences))
+            tools.add(qqDisableTool(context, qqBotPreferences))
+            tools.add(qqAddWhitelistTool(qqBotPreferences))
+            tools.add(qqRemoveWhitelistTool(qqBotPreferences))
+            tools.add(qqSetDefaultChatTool(qqBotPreferences))
+            tools.add(qqSetAssistantTool(qqBotPreferences))
+            tools.add(qqSendMessageTool(qqBotPreferences, qqBotGateway))
+            tools.add(qqSendPhotoTool(qqBotPreferences, qqBotGateway))
+            tools.add(qqSendDocumentTool(qqBotPreferences, qqBotGateway))
         }
         if (options.contains(LocalToolOption.CronJobs)) {
             tools.add(me.rerere.rikkahub.data.ai.tools.local.scheduleJobTool(scheduledJobRepository, cronJobScheduler, settingsStore,

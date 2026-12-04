@@ -319,6 +319,7 @@ object LocalToolGroups {
         LocalToolOption.Files,
         LocalToolOption.Ssh,
         LocalToolOption.TelegramBot,
+        LocalToolOption.QqBot,
         LocalToolOption.McpControl,
         LocalToolOption.ExternalAutomation,
         LocalToolOption.Reliability,

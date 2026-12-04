@@ -32,17 +32,14 @@ private const val SCREEN_SETTLE_MS = 900L
  * Keyed by conversation-id string to avoid coupling to a specific UUID type across modules.
  */
 object TelegramStreamSignal {
-    private val counts = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>()
+    fun noteScreenshot(conversationId: String) =
+        me.rerere.rikkahub.data.bot.BotStreamSignal.noteScreenshot(conversationId)
 
-    fun noteScreenshot(conversationId: String) {
-        counts.getOrPut(conversationId) { java.util.concurrent.atomic.AtomicInteger(0) }.incrementAndGet()
-    }
+    fun count(conversationId: String): Int =
+        me.rerere.rikkahub.data.bot.BotStreamSignal.count(conversationId)
 
-    fun count(conversationId: String): Int = counts[conversationId]?.get() ?: 0
-
-    fun reset(conversationId: String) {
-        counts.remove(conversationId)
-    }
+    fun reset(conversationId: String) =
+        me.rerere.rikkahub.data.bot.BotStreamSignal.reset(conversationId)
 }
 
 /**

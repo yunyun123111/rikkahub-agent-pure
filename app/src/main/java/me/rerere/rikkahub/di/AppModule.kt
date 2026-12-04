@@ -49,20 +49,35 @@ val appModule = module {
     single { SshHostRepository(get<me.rerere.rikkahub.data.db.AppDatabase>().sshHostDao()) }
     single { TelegramChatRepository(get<me.rerere.rikkahub.data.db.AppDatabase>().telegramChatDao()) }
     single { TelegramBotPreferences(get()) }
+    single { me.rerere.rikkahub.data.qq.QqChatRepository(get()) }
+    single { me.rerere.rikkahub.data.qq.QqBotPreferences(get()) }
+    single { me.rerere.rikkahub.data.qq.OneBotV11Client() }
+    single {
+        me.rerere.rikkahub.data.qq.QqOfficialBotClient {
+            runCatching {
+                kotlinx.coroutines.runBlocking { get<me.rerere.rikkahub.data.qq.QqBotPreferences>().current() }
+            }.getOrDefault(me.rerere.rikkahub.data.qq.QqBotConfig())
+        }
+    }
+    single { me.rerere.rikkahub.data.qq.QqBotGateway(get(), get()) }
     single { me.rerere.rikkahub.browser.BrowserPreferences(get()) }
     single { me.rerere.rikkahub.data.preferences.TermuxPreferences(get()) }
-    // Pass 3: Telegram-bound screenshot streamer for headless browser mode. Bound to the
-    // [BrowserScreenshotStreamer] interface so [BrowserController.streamScreenshotIfHeadless]
-    // can resolve it lazily via Koin without taking a constructor dep — avoids a cycle
-    // through TelegramBotClient → TelegramBotPreferences → ... → LocalTools → controller.
+    // Composite screenshot streamers fan out to both Telegram and QQ bots.
     single<me.rerere.rikkahub.browser.BrowserScreenshotStreamer> {
-        me.rerere.rikkahub.data.telegram.TelegramBrowserScreenshotStreamer(get(), get(), get())
+        me.rerere.rikkahub.data.bot.CompositeBrowserScreenshotStreamer(
+            listOf(
+                me.rerere.rikkahub.data.telegram.TelegramBrowserScreenshotStreamer(get(), get(), get()),
+                me.rerere.rikkahub.data.qq.QqBrowserScreenshotStreamer(get(), get(), get()),
+            )
+        )
     }
-    // Interactive-tool post-action screenshot streamer for headless mode (Telegram bot /
-    // cron / sub-agent). Resolves lazily inside each interactive tool's execute lambda so
-    // there's no DI cycle through LocalTools → ChatService → ... → TelegramBotClient.
     single<InteractiveToolStreamer> {
-        me.rerere.rikkahub.data.telegram.TelegramInteractiveToolStreamer(get(), get(), get(), get())
+        me.rerere.rikkahub.data.bot.CompositeInteractiveToolStreamer(
+            listOf(
+                me.rerere.rikkahub.data.telegram.TelegramInteractiveToolStreamer(get(), get(), get(), get()),
+                me.rerere.rikkahub.data.qq.QqInteractiveToolStreamer(get(), get(), get(), get()),
+            )
+        )
     }
     single { me.rerere.rikkahub.data.preferences.ToolApprovalPreferences(get()) }
     single {
@@ -196,6 +211,8 @@ val appModule = module {
             agentSecretsStore = get(),
             telegramBotPreferences = get(),
             telegramBotClient = get(),
+            qqBotPreferences = get(),
+            qqBotGateway = get(),
             notificationListenerPreferences = get(),
             mcpManager = get(),
             externalAutomationConfig = get(),
@@ -333,6 +350,7 @@ val appModule = module {
             mcpManager = get(),
             // P2-06b: the expert library behind the assistant.subagent_profiles row.
             agentDefinitionRepository = get(),
+            qqPrefs = get(),
         )
     }
 }
